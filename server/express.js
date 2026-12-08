@@ -16,7 +16,6 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -30,17 +29,18 @@ app.use("/", contactRoutes);
 app.use("/", projectRoutes);
 app.use("/", educationRoutes);
 
-app.use((err, req, res, next) => {
-  if (err.name === "UnauthorizedError") {
-    res.status(401).json({ error: err.name + ": " + err.message });
-  } else if (err) {
-    res.status(400).json({ error: err.name + ": " + err.message });
-    console.log(err);
-  }
-});
 app.use(express.static(path.resolve("client/dist")));
 
-app.get("/*", (req, res) => {
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.resolve("client/dist/index.html"));
 });
+
+app.use((err, req, res, next) => {
+  if (err.name === "UnauthorizedError") {
+    res.status(401).json({ error: err.message });
+  } else {
+    res.status(400).json({ error: err.message });
+  }
+});
+
 export default app;
