@@ -10,7 +10,7 @@ function Signin() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/auth/signin", {
+      const response = await fetch("/auth/signin", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -63,3 +63,4 @@ function Signin() {
 }
 
 export default Signin;
+

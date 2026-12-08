@@ -31,7 +31,7 @@ export default function Projects() {
 
   const loadProjects = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/projects");
+      const response = await fetch("/api/projects");
       const data = await response.json();
 
       if (!response.ok) {
@@ -58,8 +58,8 @@ export default function Projects() {
 
     try {
       const url = editingId
-        ? `http://localhost:3000/api/projects/${editingId}`
-        : "http://localhost:3000/api/projects";
+        ? `/api/projects/${editingId}`
+        : "/api/projects";
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -103,7 +103,7 @@ export default function Projects() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/projects/${id}`,
+        `/api/projects/${id}`,
         { method: "DELETE", headers }
       );
 
@@ -191,3 +191,4 @@ export default function Projects() {
     </div>
   );
 }
+

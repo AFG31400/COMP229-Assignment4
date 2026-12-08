@@ -1,4 +1,4 @@
-
+import path from "path";
 import express from "express";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
@@ -38,5 +38,9 @@ app.use((err, req, res, next) => {
     console.log(err);
   }
 });
+app.use(express.static(path.resolve("client/dist")));
 
+app.get("/*", (req, res) => {
+  res.sendFile(path.resolve("client/dist/index.html"));
+});
 export default app;

@@ -31,7 +31,7 @@ export default function Education() {
 
   const loadEducations = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/educations");
+      const response = await fetch("/api/educations");
       const data = await response.json();
 
       if (!response.ok) {
@@ -58,8 +58,8 @@ export default function Education() {
 
     try {
       const url = editingId
-        ? `http://localhost:3000/api/educations/${editingId}`
-        : "http://localhost:3000/api/educations";
+        ? `/api/educations/${editingId}`
+        : "/api/educations";
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -103,7 +103,7 @@ export default function Education() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/educations/${id}`,
+        `/api/educations/${id}`,
         { method: "DELETE", headers }
       );
 
@@ -191,3 +191,4 @@ export default function Education() {
     </div>
   );
 }
+
